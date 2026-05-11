@@ -107,7 +107,7 @@ end
 %% Quantise or zero out coefficients
 
 % ====================== Simple thresholding Method - zero out small coefficients ====================== %
-threshold = 100; % Adjust this value to control compression
+threshold = 50; % Adjust this value to control compression
 
 quantized_blocks_thresh = cell(num_blocks_row, num_blocks_col, channels);
 
@@ -141,7 +141,7 @@ end
 
 
 % ====================== Keep only low-frequency coefficients (top-left portion) ====================== %
-keep_size = 4; % Keep only top-left 4x4 coefficients
+keep_size = 3; % Keep only top-left 4x4 coefficients
 
 quantized_blocks_lowpass = cell(num_blocks_row, num_blocks_col, channels);
 
@@ -306,8 +306,8 @@ title('Reconstructed Image After IDCT');
 
 
 
-%% Measure distortion
-%% SSE vs Number of Coefficients Removed
+% %% Measure distortion
+% %% SSE vs Number of Coefficients Removed
 
 block_sizes = [4 8 16];   % 4x4, 8x8, 16x16
 keep_values = 1:8;
